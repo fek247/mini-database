@@ -1,0 +1,31 @@
+#pragma once
+
+#include "file/file_manager.h"
+#include "log/log_manager.h"
+#include "buffer/buffer_manager.h"
+#include "file/block_id.h"
+
+namespace MiniDB {
+    class Transaction {
+        public:
+            Transaction(FileManager& file_mgr, LogManager& log_mgr, BufferManager& buffer_mgr) : _file_mgr(file_mgr), _log_mgr(log_mgr), _buffer_mgr(buffer_mgr) {};
+            void commit();
+            void rollback();
+            void recover();
+            void pin(const BlockId& block);
+            void unpin(BlockId& block);
+            int getInt(BlockId& block, int offset);
+            std::string getString(BlockId& block, int offset);
+            void setInt(BlockId& block, int offset, int val, bool okToLog);
+            void setString(BlockId& block, int offset, std::string val, bool okToLog);
+            int avaliableBuffs();
+            int size(const std::string& file_name);
+            BlockId append(const std::string& file_name);
+            int blockSize() { return _file_mgr.blockSize(); };
+        private:
+            FileManager& _file_mgr;
+            LogManager& _log_mgr;
+            BufferManager& _buffer_mgr;
+            unsigned int _id;
+    };
+};
