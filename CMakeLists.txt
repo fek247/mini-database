@@ -18,6 +18,7 @@ set(Sources
     log/log_manager.cpp
     log/log_iterator.cpp
     transaction/transaction.cpp
+    recovery/recovery_manager.cpp
 )
 
 set(Headers
@@ -28,7 +29,14 @@ set(Headers
     file/page.h
     log/log_manager.h
     log/log_iterator.h
+    log/log_record.h
+    log/commit_record.h
+    log/rollback_record.h
+    log/set_int_record.h
+    log/set_string_record.h
+    log/start_record.h
     transaction/transaction.h
+    recovery/recovery_manager.h
 )
 
 add_library(${PROJECT_NAME} STATIC ${Sources} ${Headers})
