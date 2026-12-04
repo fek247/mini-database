@@ -17,6 +17,11 @@ set(Sources
     file/page.cpp
     log/log_manager.cpp
     log/log_iterator.cpp
+    log/commit_record.cpp
+    log/rollback_record.cpp
+    log/set_int_record.cpp
+    log/set_string_record.cpp
+    log/start_record.cpp
     transaction/transaction.cpp
     recovery/recovery_manager.cpp
 )
@@ -35,6 +40,7 @@ set(Headers
     log/set_int_record.h
     log/set_string_record.h
     log/start_record.h
+    log/checkpoint_record.h
     transaction/transaction.h
     recovery/recovery_manager.h
 )

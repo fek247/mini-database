@@ -1,6 +1,10 @@
 #include "page.h"
 
 namespace MiniDB {
+    Page::Page(std::vector<std::byte>& bytes) {
+        _byte_buffers = bytes;
+    }
+    
     void Page::setInt(int offset, int val) {
         memcpy(_byte_buffers.data() + offset, &val, sizeof(val));
     }
