@@ -12,8 +12,10 @@ namespace MiniDB {
         _val = page.getString(val_offset);
     };
 
-    void SetStringRecord::undo(int tx_num) {
-
+    void SetStringRecord::undo(Transaction& tx) {
+        tx.pin(_block_id);
+        tx.setString(_block_id, _offset, _val, false);
+        tx.unpin(_block_id);
     }
 
     int SetStringRecord::writeToLog(LogManager& log_mgr, int tx_num, BlockId& block_id, int offset, std::string str) {

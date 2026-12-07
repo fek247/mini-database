@@ -4,15 +4,17 @@
 #include "log/log_manager.h"
 #include "buffer/buffer_manager.h"
 #include "file/block_id.h"
+#include "buffer_list.h"
 
 namespace MiniDB {
     class Transaction {
         public:
-            Transaction(FileManager& file_mgr, LogManager& log_mgr, BufferManager& buffer_mgr) : _file_mgr(file_mgr), _log_mgr(log_mgr), _buffer_mgr(buffer_mgr) {};
+            Transaction(FileManager& file_mgr, LogManager& log_mgr, BufferManager& buffer_mgr) : _file_mgr(file_mgr),
+                _log_mgr(log_mgr), _buffer_mgr(buffer_mgr), _buffer_list(buffer_mgr) {};
             void commit();
             void rollback();
             void recover();
-            void pin(const BlockId& block);
+            void pin(BlockId& block);
             void unpin(BlockId& block);
             int getInt(BlockId& block, int offset);
             std::string getString(BlockId& block, int offset);
@@ -27,5 +29,6 @@ namespace MiniDB {
             LogManager& _log_mgr;
             BufferManager& _buffer_mgr;
             unsigned int _id;
+            BufferList _buffer_list;
     };
 };

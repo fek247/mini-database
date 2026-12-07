@@ -4,6 +4,7 @@
 #include "file/page.h"
 #include "log/log_manager.h"
 #include "log_record.h"
+#include "transaction/transaction.h"
 
 namespace MiniDB {
     class SetIntRecord : public LogRecord {
@@ -11,7 +12,7 @@ namespace MiniDB {
             SetIntRecord(Page& page);
             int op() { return LogRecord::SETINT; };
             int txNumber() { return _tx_number; };
-            void undo(int tx_num) {};
+            void undo(Transaction& tx) override;
             static int writeToLog(LogManager& log_mgr, int tx_num, BlockId& block_id, int offset, int val);
         private:
             int _tx_number;

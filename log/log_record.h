@@ -2,6 +2,7 @@
 
 #include <stdexcept>
 #include "file/page.h"
+#include "transaction/transaction.h"
 
 namespace MiniDB {
     class LogRecord {
@@ -11,7 +12,7 @@ namespace MiniDB {
             };
             virtual int op() = 0;
             virtual int txNumber() = 0;
-            virtual void undo(int tx_num) = 0;
+            virtual void undo(Transaction& tx) = 0;
             static LogRecord createLogRecord(std::vector<std::byte>& bytes);
     };
 }

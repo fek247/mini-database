@@ -50,3 +50,7 @@ add_library(${PROJECT_NAME} STATIC ${Sources} ${Headers})
 add_subdirectory(test)
 
 target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(mini_db_app main.cpp)
+
+target_link_libraries(mini_db_app PRIVATE mini_db)

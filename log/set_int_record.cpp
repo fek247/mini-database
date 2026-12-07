@@ -13,6 +13,12 @@ namespace MiniDB {
         _val = page.getInt(val_offset);
     }
 
+    void SetIntRecord::undo(Transaction& tx) {
+        tx.pin(_block_id);
+        tx.setInt(_block_id, _offset, _val, false);
+        tx.unpin(_block_id);
+    }
+
     int SetIntRecord::writeToLog(LogManager& log_mgr, int tx_num, BlockId& block_id, int offset, int val) {
         int tx_num_pos = 4;
         int block_file_pos = tx_num_pos + sizeof(tx_num_pos);
