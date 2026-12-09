@@ -23,6 +23,7 @@ set(Sources
     log/set_string_record.cpp
     log/start_record.cpp
     transaction/transaction.cpp
+    transaction/buffer_list.cpp
     recovery/recovery_manager.cpp
 )
 
@@ -42,6 +43,7 @@ set(Headers
     log/start_record.h
     log/checkpoint_record.h
     transaction/transaction.h
+    transaction/buffer_list.h
     recovery/recovery_manager.h
 )
 

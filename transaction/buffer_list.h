@@ -5,6 +5,7 @@
 #include <unordered_map>
 #include "file/block_id.h"
 #include "buffer/buffer.h"
+#include "buffer/buffer_manager.h"
 
 namespace MiniDB {
     class BufferList {

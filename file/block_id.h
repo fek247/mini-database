@@ -13,7 +13,7 @@ namespace MiniDB {
             bool equals(const BlockId& block);
             std::string toString();
             int hashCode();
-            bool operator==(const BlockId& other) {
+            bool operator==(const BlockId& other) const {
                 return _block_number == other._block_number && _file_name == other._file_name;
             };
 

@@ -22,7 +22,7 @@ namespace MiniDB {
     }
 
     int Transaction::getInt(BlockId& block, int offset) {
-        
+        return 0;
     }
 
     std::string Transaction::getString(BlockId& block, int offset) {
