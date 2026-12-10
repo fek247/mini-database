@@ -16,7 +16,7 @@ namespace MiniDB {
             ~BufferManager();
             Buffer* pin(const BlockId& block);
             void unpin(Buffer& buffer);
-            void flushAll();
+            void flushAll(int tx_num);
         private:
             FileManager& _file_mgr;
             std::vector<Buffer> _buffer_pool;

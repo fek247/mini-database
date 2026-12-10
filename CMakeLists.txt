@@ -24,7 +24,7 @@ set(Sources
     log/start_record.cpp
     transaction/transaction.cpp
     transaction/buffer_list.cpp
-    recovery/recovery_manager.cpp
+    transaction/recovery/recovery_manager.cpp
 )
 
 set(Headers
@@ -44,7 +44,7 @@ set(Headers
     log/checkpoint_record.h
     transaction/transaction.h
     transaction/buffer_list.h
-    recovery/recovery_manager.h
+    transaction/recovery/recovery_manager.h
 )
 
 add_library(${PROJECT_NAME} STATIC ${Sources} ${Headers})

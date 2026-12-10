@@ -16,7 +16,12 @@ namespace MiniDB {
             void pin(int time);
             void unpin(int time);
             void assignToBlock(const BlockId& block);
-            void setModified() { _is_dirty = true; };
+            void setModified(int tx_num, int lsn) { 
+                _is_dirty = true;
+                _tx_num = tx_num;
+                if (lsn >= 0) _lsn = lsn;
+            };
+            int getTxNum() { return _tx_num; };
             Page& contents() { return _buffer_page; };
             void flush();
         private:
@@ -27,5 +32,7 @@ namespace MiniDB {
             int _pin_count = 0;
             int _time_read_in = 0;
             int _time_unppined = -1;
+            int _tx_num = -1;
+            int _lsn = -1;
     };
 }

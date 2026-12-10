@@ -2,7 +2,7 @@
 
 namespace MiniDB {
     void Transaction::commit() {
-
+        _recovery_mgr.commit();
     }
 
     void Transaction::rollback() {

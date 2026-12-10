@@ -31,14 +31,18 @@ namespace MiniDB {
         }
     }
 
-    void BufferManager::flushAll() {
+    void BufferManager::flushAll(int tx_num) {
         for (auto& buffer : _buffer_pool) {
-            buffer.flush();
+            if (buffer.getTxNum() == tx_num) {
+                buffer.flush();
+            }
         }
     }
 
     BufferManager::~BufferManager() {
-        flushAll();
+        for (auto& buffer : _buffer_pool) {
+            buffer.flush();
+        }
     }
 
     Buffer* BufferManager::tryToPin(const BlockId& block) {
