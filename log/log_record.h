@@ -2,9 +2,10 @@
 
 #include <stdexcept>
 #include "file/page.h"
-#include "transaction/transaction.h"
 
 namespace MiniDB {
+    class Transaction;
+
     class LogRecord {
         public:
             enum Type : int32_t {

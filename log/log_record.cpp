@@ -5,6 +5,7 @@
 #include "rollback_record.h"
 #include "set_int_record.h"
 #include "set_string_record.h"
+#include "transaction/transaction.h"
 
 namespace MiniDB {
     LogRecord LogRecord::createLogRecord(std::vector<std::byte>& bytes) {

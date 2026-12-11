@@ -11,7 +11,7 @@ namespace MiniDB {
     class Transaction {
         public:
             Transaction(FileManager& file_mgr, LogManager& log_mgr, BufferManager& buffer_mgr) : _file_mgr(file_mgr),
-                _log_mgr(log_mgr), _buffer_mgr(buffer_mgr), _buffer_list(buffer_mgr), _recovery_mgr(RecoveryManager(buffer_mgr, log_mgr, *this)) {};
+                _log_mgr(log_mgr), _buffer_mgr(buffer_mgr), _buffer_list(buffer_mgr), _recovery_mgr(RecoveryManager(buffer_mgr, log_mgr)) {};
             void commit();
             void rollback();
             void recover();
