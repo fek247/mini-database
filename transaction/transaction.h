@@ -1,5 +1,6 @@
 #pragma once
 
+#include <atomic>
 #include "file/file_manager.h"
 #include "log/log_manager.h"
 #include "buffer/buffer_manager.h"
@@ -10,8 +11,13 @@
 namespace MiniDB {
     class Transaction {
         public:
-            Transaction(FileManager& file_mgr, LogManager& log_mgr, BufferManager& buffer_mgr) : _file_mgr(file_mgr),
-                _log_mgr(log_mgr), _buffer_mgr(buffer_mgr), _buffer_list(buffer_mgr), _recovery_mgr(RecoveryManager(buffer_mgr, log_mgr)) {};
+            Transaction(FileManager& file_mgr, LogManager& log_mgr, BufferManager& buffer_mgr) 
+                : _file_mgr(file_mgr),
+                _log_mgr(log_mgr), 
+                _buffer_mgr(buffer_mgr), 
+                _buffer_list(buffer_mgr),
+                _id(nextTxNum()), 
+                _recovery_mgr(RecoveryManager(buffer_mgr, *this, _id, log_mgr)) {};
             void commit();
             void rollback();
             void recover();
@@ -32,5 +38,7 @@ namespace MiniDB {
             unsigned int _id;
             BufferList _buffer_list;
             RecoveryManager _recovery_mgr;
+            static inline std::atomic<int> _next_tx_num = 0;
+            int nextTxNum();
     };
 };

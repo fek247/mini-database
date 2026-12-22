@@ -8,6 +8,22 @@ namespace MiniDB {
     }
 
     void RecoveryManager::rollback() {
-        
+        doRollback();
+        // _buffer_mgr.flushAll(_tx_num);
+
+    }
+
+    void RecoveryManager::doRollback() {
+        LogIterator iter = _log_mgr.iterator();
+        while (iter.hasNext()) {
+            auto bytes = iter.next().value();
+            auto rec = LogRecord::createLogRecord(bytes).get();
+            if (rec->txNumber() == _tx_num) {
+                if (rec->op() == LogRecord::START) {
+                    break;
+                }
+                rec->undo(_tx);
+            }
+        }
     }
 }

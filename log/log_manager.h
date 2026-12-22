@@ -16,7 +16,7 @@ namespace MiniDB {
                 _log_file_name(log_file_name), 
                 _log_page(Page(file_mgr.blockSize())),
                 _curr_block(file_mgr.append(log_file_name)) {
-                    _log_page.setInt(0, 0);
+                    _log_page.setInt(0, file_mgr.blockSize());
                 };
             int append(const std::vector<std::byte>& record);
             void flush(int lsn);

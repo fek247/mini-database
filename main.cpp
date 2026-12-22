@@ -5,9 +5,9 @@
 using namespace MiniDB;
 
 int main() {
-    Page p(200);
-    SetStringRecord record(p);
-    std::cout << record.op() << std::endl;
+    // Page p(200);
+    // SetStringRecord record(p);
+    // std::cout << record.op() << std::endl;
 
     return 0;
 }

@@ -8,24 +8,24 @@
 #include "transaction/transaction.h"
 
 namespace MiniDB {
-    LogRecord LogRecord::createLogRecord(std::vector<std::byte>& bytes) {
+    std::unique_ptr<LogRecord> LogRecord::createLogRecord(std::vector<std::byte>& bytes) {
         Page p(bytes);
         int type = p.getInt(0);
         switch (type) {
             case CHECKPOINT: 
-                return CheckPointRecord();
+                return std::make_unique<CheckPointRecord>();
             case START:
-                return StartRecord(p);
+                return std::make_unique<StartRecord>(p);
             case COMMIT:
-                return CommitRecord(p);
+                return std::make_unique<CommitRecord>(p);
             case ROLLBACK:
-                return RollbackRecord(p);
+                return std::make_unique<RollbackRecord>(p);
             case SETINT:
-                return SetIntRecord(p);
+                return std::make_unique<SetIntRecord>(p);
             case SETSTRING:
-                return SetStringRecord(p);
+                return std::make_unique<SetStringRecord>(p);
             default:
-                throw std::runtime_error("Unsupport " + type);
+                throw std::runtime_error("Unsupport " + std::to_string(type));
         }
     };
 }

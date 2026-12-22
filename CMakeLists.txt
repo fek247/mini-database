@@ -16,6 +16,7 @@ set(Sources
     file/file_manager.cpp
     file/page.cpp
     log/log_manager.cpp
+    log/log_record.cpp
     log/log_iterator.cpp
     log/commit_record.cpp
     log/rollback_record.cpp
