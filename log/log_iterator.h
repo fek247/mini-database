@@ -8,10 +8,8 @@
 namespace MiniDB {
     class LogIterator {
         public:
-            LogIterator(FileManager& file_manager, const BlockId& block_id) :  _file_manager(_file_manager), _block_id(block_id), _log_iterator_page(Page(file_manager.blockSize())) {
-                file_manager.read(_block_id, _log_iterator_page);
-                _boundary = file_manager.blockSize();
-                _curr_offset = _boundary;
+            LogIterator(FileManager& file_manager, const BlockId& block_id) :  _file_manager(file_manager), _block_id(block_id), _log_iterator_page(file_manager.blockSize()) {
+                moveToBlock(block_id);
             };
             bool hasNext();
             std::optional<std::vector<std::byte>> next();
