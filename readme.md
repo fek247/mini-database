@@ -1,16 +1,25 @@
-# Modal
+# Modal Architecture
  
 ```mermaid
 ---
 config:
   look: handDrawn
+  htmlLabels: false
   handDrawnSeed: 7
   theme: base
   themeVariables:
-    fontFamily: "Excalifont, Virgil, Segoe Print, Bradley Hand, Chalkboard SE, Comic Sans MS, cursive"
+    fontFamily: "Helvetica, Arial, sans-serif"
     fontSize: 16px
     lineColor: "#1e1e1e"
+    textColor: "#1e1e1e"
+    titleColor: "#1e1e1e"
+    primaryColor: "#ffffff"
+    primaryTextColor: "#1e1e1e"
+    primaryBorderColor: "#1e1e1e"
+    clusterBkg: "#ffffff"
+    clusterBorder: "#1e1e1e"
   flowchart:
+    htmlLabels: false
     nodeSpacing: 28
     rankSpacing: 45
     subGraphTitleMargin:
@@ -45,10 +54,5 @@ flowchart TB
     BUF ~~~ LOG
     FILE --> DISK
     LOG --> DISK
- 
-    classDef box fill:#ffffff,stroke:#1e1e1e,stroke-width:1.5px,color:#1e1e1e,fillStyle:solid
-    class T1,T2,T3,B1,B2,F1,F2,F3,L1,L2,DISK box
-    classDef layer fill:#ffffff,stroke:#1e1e1e,stroke-width:1.5px,color:#1e1e1e
-    class TX,BUF,FILE,LOG layer
 ```
  
